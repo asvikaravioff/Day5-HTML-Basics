@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Asvika - Student Registration</title>
+
+    <style>
+        body {
+            background-color: lightpink;
+        }
+
+        h1 {
+            color: darkpink;
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            background-color: palevioletred;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: pink;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Student Registration Form</h1>
+
+    <p>Welcome! Please enter your details below.</p>
+
+    <form id="myForm">
+
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <br><br>
+
+        <label>Age:</label>
+        <input type="number" id="age" placeholder="Enter your age">
+        <br><br>
+
+        <label>Course:</label>
+        <select id="course">
+            <option value="">Select Course</option>
+            <option value="AI & DS">AI & DS</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+        </select>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+
+        document.getElementById("myForm").onsubmit = function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let age = document.getElementById("age").value;
+            let course = document.getElementById("course").value;
+            let password = document.getElementById("password").value;
+
+            let message = document.getElementById("message");
+
+            if (name == "" || email == "" || age == "" ||
+                course == "" || password == "") {
+
+                message.innerHTML = "Please fill all the fields.";
+                message.style.color = "red";
+
+            }
+
+            else if (!email.includes("@") || !email.includes(".")) {
+
+                message.innerHTML = "Please enter a valid email.";
+                message.style.color = "red";
+
+            }
+
+            else if (age <= 0 || age > 120) {
+
+                message.innerHTML = "Please enter a valid age.";
+                message.style.color = "red";
+
+            }
+
+            else if (password.length < 6) {
+
+                message.innerHTML = "Password must be at least 6 characters.";
+                message.style.color = "red";
+
+            }
+
+            else {
+
+                message.innerHTML = "Registration Successful!";
+                message.style.color = "green";
+
+                document.getElementById("myForm").reset();
+
+            }
+
+        };
+
+    </script>
+
+</body>
+
+</html>
